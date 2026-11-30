@@ -1,0 +1,21 @@
+[project]
+name = "teste-tecnico-bcp-pedro-gomes-braz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Pbrazl", email = "pedrogomesbraz@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+teste-tecnico-bcp-pedro-gomes-braz = "teste_tecnico_bcp_pedro_gomes_braz:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
