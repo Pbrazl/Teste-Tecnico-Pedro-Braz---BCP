@@ -6,7 +6,7 @@
 
 ## Dependências
 
-Em `pyproject.toml` e instaladas automaticamente na instalação
+Em pyproject.toml e instaladas automaticamente na instalação
 
 ---
 
@@ -51,13 +51,13 @@ teste-tecnico-bcp-pedro-gomes-braz BTG Ativa Capitania
 teste-tecnico-bcp-pedro-gomes-braz
 ```
 
-Com `uv`:
+Com uv:
 
 ```powershell
 uv run teste-tecnico-bcp-pedro-gomes-braz JGP
 ```
 
-O resultado é exibido no terminal e salvo em Excel em `data/output/resultado_AAAAMMDD_HHMMSS.xlsx`
+O resultado é exibido no terminal e salvo em Excel em data/output/resultado_AAAAMMDD_HHMMSS.xlsx
 
 ---
 
@@ -192,29 +192,29 @@ EXCEÇÕES
 
 Dados baixados em: 18:38, 30/11/2026. 
 
-Como ler o resultado:
+Resultado:
 
 - Para cada termo consultado, é exibido um bloco por gestor encontrado, com o resumo (custodiantes
   distintos e total de fundos) e o detalhamento por custodiante.
-- `QTD_FUNDOS` considera todo o histórico; `QTD_FUNDOS_ATIVOS` considera apenas os vínculos vigentes.
+- QTD_FUNDOS considera todo o histórico; QTD_FUNDOS_ATIVOS considera apenas os vínculos vigentes.
 - No resumo, os valores entre parênteses consideram apenas os vínculos vigentes: quantos custodiantes
   ainda têm fundos ativos do gestor e quantos fundos do gestor estão ativos.
-- `"AZ Quest"` e `"GHT4"` correspondem a mais de um gestor na base da CVM. Os resultados são apresentados
+- "AZ Quest" e "GHT4" correspondem a mais de um gestor na base da CVM. Os resultados são apresentados
   separadamente por gestor e a situação é registrada na seção Exceções.
 
 ---
 
-## Premissas adotadas
+## Premissas 
 
 1. Ligação entre as bases. O vínculo é feito pelo CNPJ do fundo: Gestor → CNPJ do fundo → Custodiante.
 
-2. Busca por nome. O termo informado é procurado como parte do nome do gestor, sem diferenciar maiúsculas e minúsculas e ignorando acentos (ex.: `Gávea` encontra `GAVEA`; `Itaú` encontra `ITAU`).
+2. Busca por nome. O termo informado é procurado como parte do nome do gestor, sem diferenciar maiúsculas e minúsculas e ignorando acentos (ex.: Gávea encontra GAVEA; Itaú encontra ITAU).
    
-3. Termo com mais de um gestor. Quando o termo corresponde a vários gestores (ex.: `AZ Quest`, `GHT4`), todos são apresentados, separadamente, e a ambiguidade é registrada como exceção. 
+3. Termo com mais de um gestor. Quando o termo corresponde a vários gestores (ex.: AZ Quest, GHT4), todos são apresentados, separadamente, e a ambiguidade é registrada como exceção. 
 
-4. Base histórica. Os arquivos `cad_fi_hist_*` registram todo o histórico de vínculos. A contagem principal considera todos os vínculos, ativos e encerrados.
+4. Base histórica. Os arquivos cad_fi_hist_ registram todo o histórico de vínculos. A contagem principal considera todos os vínculos, ativos e encerrados.
 
-5. Vínculo ativo. Um vínculo é considerado ativo quando nem o gestor nem o custodiante possuem data de fim (`DT_FIM_GESTOR` e `DT_FIM_CUSTODIANTE` vazias).
+5. Vínculo ativo. Um vínculo é considerado ativo quando nem o gestor nem o custodiante possuem data de fim (DT_FIM_GESTOR e DT_FIM_CUSTODIANTE vazias).
 
 6. Contagem de fundos. Os fundos são contados por CNPJ distinto. Um mesmo fundo pode aparecer em várias linhas da base histórica e é contado uma única vez.
 
@@ -228,7 +228,7 @@ Como ler o resultado:
 
 ### Limitações
 
-- Termos genéricos (ex.: `BB`, `XP`, `Verde`) podem corresponder a gestores sem relação com a instituição pretendida.
+- Termos genéricos (ex.: BB, XP, Verde) podem corresponder a gestores sem relação com a instituição pretendida.
 - renomeações, “LTDA” × “S.A.” são tratadas como gestores distintos.
 - O cruzamento não verifica se os períodos de gestão e de custódia se sobrepõem. Na visão histórica, um custodiante anterior à entrada do gestor no fundo pode ser contabilizado; a visão de fundos ativos não tem essa limitação.
 
@@ -245,7 +245,7 @@ Finalidade e Escopo:
 - Criação da visualização no terminal.
 - Auxílio para visualização em Excel.
 - Ajuda na estruturação da função main.
-- Revisão do código. 
+- Auxílio no README. 
 
 Partes produzidas diretamente:
 
